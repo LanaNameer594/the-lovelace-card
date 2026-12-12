@@ -201,14 +201,7 @@ function generateEncodingCard() {
         "stroke-opacity": .4,
         "stroke-width": .7
     });
-    // Heading
-    const heading = createSVG("text", {
-        x: 30,
-        y: 25,
-        fill: "#474448",
-        "font-size": 12,
-        "letter-spacing": 2
-    }, "THE LOVELACE CARD / ENCODED RECORD");
+
     // Footer divider
     const rule = createSVG("line", {
         x1: 30,
@@ -228,7 +221,6 @@ function generateEncodingCard() {
     cardSVG.append(
         paper,
         border,
-        heading,
         columnHighlight,
         rule,
         footer
