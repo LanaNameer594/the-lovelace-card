@@ -1563,3 +1563,479 @@ min-height allows the section to grow naturally if its content needs more space*
     }
 
 }
+
+
+/* Encoding Lab — editorial refinement */
+
+.encoding-room {
+    padding: 24px var(--margin) 30px;
+    border-top: none;
+    line-height: 1.45;
+}
+
+/* Reduce space between adjacent sections */
+
+.exhibition {
+    padding-bottom: 35px;
+}
+
+.encoding-room + .contents {
+    padding-top: 25px;
+}
+
+/* Heading and introduction */
+
+.encoding-room .section-label {
+    letter-spacing: .04em;
+    text-transform: none;
+    font-size: 12px;
+}
+
+.encoding-room .section-label span {
+    color: var(--mint);
+}
+
+.encoding-header {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.6fr)
+        minmax(0, 1fr);
+
+    align-items: end;
+    gap: 25px;
+
+    margin: 20px 0 30px;
+}
+
+.encoding-room .section-heading {
+    font-size: clamp(44px, 6vw, 95px);
+    line-height: 1;
+    letter-spacing: -.045em;
+    margin: 0;
+}
+
+.encoding-room .section-heading .initial {
+    margin-right: .04em;
+}
+
+.encoding-intro {
+    display: block;
+    max-width: 310px;
+    margin: 0;
+    justify-self: end;
+}
+
+.encoding-intro p {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+
+/* Message input */
+
+.encoding-input {
+    margin-bottom: 20px;
+}
+
+.encoding-input-label {
+    margin-bottom: 3px;
+}
+
+.encoding-input-label label,
+.encoding-label,
+.inspector-information label {
+    font-size: 12px;
+    text-transform: none;
+    letter-spacing: .02em;
+}
+
+#encoding-message {
+    border: none;
+    border-bottom: 1px solid #D5C6E077;
+
+    padding: 8px 0;
+
+    font-size: clamp(20px, 2.5vw, 32px);
+    line-height: 1.3;
+    letter-spacing: .015em;
+}
+
+#encoding-message:focus {
+    outline: none;
+    border-bottom-color: var(--mint);
+    box-shadow: 0 1px 0 var(--mint);
+}
+
+#encoding-message[aria-invalid="true"] {
+    border-bottom-color: #EBA5A5;
+}
+
+#encoding-message[aria-invalid="true"]:focus {
+    box-shadow: 0 1px 0 #EBA5A5;
+}
+
+#encoding-help {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+#encoding-error {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+#encoding-error:empty {
+    margin: 0;
+}
+
+
+/* Punch card */
+
+.encoding-figure {
+    min-width: 0;
+}
+
+.encoding-card-scroll {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.encoding-caption {
+    margin-top: 8px;
+    gap: 10px;
+
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+
+/* Column inspector */
+
+.encoding-inspector {
+    grid-template-columns:
+        minmax(0, .6fr)
+        minmax(0, 1.4fr);
+
+    align-items: start;
+    gap: 25px;
+
+    margin-top: 22px;
+    padding: 18px 0 0;
+
+    border-bottom: none;
+}
+
+/* Arrange related information together */
+
+.inspector-information {
+    display: grid;
+
+    grid-template-columns:
+        auto minmax(0, 1fr);
+
+    align-items: center;
+    gap: 8px 15px;
+}
+
+.inspector-information label {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+#encoding-column {
+    grid-column: 2;
+    grid-row: 1;
+
+    justify-self: start;
+
+    margin: 0;
+    padding: 5px 8px;
+
+    border: none;
+    border-bottom: 1px solid #D5C6E055;
+
+    font-size: 15px;
+    color: var(--mint);
+    cursor: pointer;
+}
+
+.decoded-character {
+    grid-column: 1;
+    grid-row: 2;
+
+    margin: 0;
+
+    font-size: clamp(50px, 6vw, 90px);
+    line-height: 1;
+    letter-spacing: -.035em;
+}
+
+#encoding-pattern {
+    grid-column: 2;
+    grid-row: 2;
+
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+
+/* Physical punching controls */
+
+#encoding-rows {
+    background: var(--paper);
+
+    padding: 8px;
+    gap: 3px;
+    margin-top: 8px;
+}
+
+.punch-toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+    padding: 7px 0;
+
+    min-width: 0;
+    min-height: 52px;
+
+    background: transparent;
+    color: var(--ink);
+
+    border: none;
+    border-radius: 0;
+
+    font-size: 12px;
+    line-height: 1;
+}
+
+/* Draw a physical punch position */
+
+.punch-toggle::before {
+    content: "";
+
+    display: block;
+
+    width: 8px;
+    height: 20px;
+
+    border: 1px solid #47444877;
+}
+
+/* Punched position */
+
+.punch-toggle[aria-pressed="true"] {
+    background: var(--mint);
+    color: var(--ink);
+}
+
+.punch-toggle[aria-pressed="true"]::before {
+    background: var(--ink);
+    border-color: var(--ink);
+}
+
+.punch-toggle:hover:not([aria-pressed="true"]) {
+    background: var(--lilac);
+}
+
+#encoding-rows .punch-toggle:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
+}
+
+#encoding-binary {
+    margin-top: 6px;
+
+    font-size: 12px;
+    letter-spacing: .04em;
+    line-height: 1.4;
+}
+
+
+/* Decoded message */
+
+.encoding-result {
+    margin-top: 24px;
+    margin-left: 8%;
+
+    padding: 2px 0 2px 16px;
+
+    border-left: 1px solid var(--mint);
+}
+
+#encoding-output {
+    min-height: 0;
+    margin-top: 6px;
+
+    font-family: monospace;
+    font-size: clamp(20px, 2.5vw, 32px);
+
+    letter-spacing: 0;
+    line-height: 1.35;
+}
+
+#encoding-status {
+    margin-top: 5px;
+
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+#encoding-status:empty {
+    margin: 0;
+}
+
+
+/* Actions and reference */
+
+.encoding-actions {
+    gap: 15px;
+
+    margin-top: 20px;
+    padding-top: 0;
+
+    border-top: none;
+}
+
+.encoding-actions button {
+    padding: 8px 0;
+    font-size: 13px;
+}
+
+.encoding-reference {
+    max-width: 500px;
+    margin-top: 14px;
+
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+
+/* Tablet and smaller desktops */
+
+@media (max-width: 1200px) {
+
+    #encoding-rows {
+        grid-template-columns:
+            repeat(6, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 1000px) {
+
+    .encoding-header {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .encoding-intro {
+        justify-self: end;
+    }
+
+    .encoding-inspector {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .inspector-information {
+        max-width: 300px;
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 650px) {
+
+    .encoding-room {
+        padding-top: 20px;
+        padding-bottom: 25px;
+    }
+
+    .encoding-header {
+        gap: 12px;
+        margin: 16px 0 22px;
+    }
+
+    .encoding-room .section-heading {
+        font-size: clamp(35px, 9.5vw, 62px);
+    }
+
+    .encoding-intro {
+        max-width: 260px;
+    }
+
+    .encoding-intro p {
+        font-size: 14px;
+        line-height: 1.45;
+    }
+
+    #encoding-message {
+        font-size: 20px;
+        padding: 7px 0;
+    }
+
+    .encoding-input {
+        margin-bottom: 15px;
+    }
+
+    .encoding-caption {
+        margin-top: 6px;
+        font-size: 11px;
+    }
+
+    .encoding-inspector {
+        margin-top: 16px;
+        padding-top: 14px;
+        gap: 15px;
+    }
+
+    .decoded-character {
+        font-size: 55px;
+    }
+
+    #encoding-rows {
+        gap: 4px;
+        padding: 6px;
+    }
+
+    .punch-toggle {
+        min-height: 50px;
+    }
+
+    .encoding-result {
+        margin-top: 20px;
+        margin-left: 0;
+        padding-left: 12px;
+    }
+
+    .encoding-actions {
+        margin-top: 15px;
+    }
+
+    .encoding-reference {
+        margin-top: 10px;
+    }
+
+}
+
+
+/* Very narrow phones */
+
+@media (max-width: 360px) {
+
+    #encoding-rows {
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+    }
+
+}

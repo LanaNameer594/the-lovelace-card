@@ -231,32 +231,29 @@
         <section class="encoding-room" id="encoding">
 
             <div class="section-label">
-                <span>Interactive laboratory</span>
+                <span>Experiment / 001</span>
             </div>
 
-            <h2 class="section-heading">
-                <span class="initial">E</span>ncoding Lab.
-            </h2>
+            <div class="encoding-header">
 
-            <div class="encoding-intro">
+                <h2 class="section-heading">
+                    <span class="initial">E</span>ncoding Lab.
+                </h2>
 
-                <p>
-                    More than a symbol, a character is information
-                    represented through an established system.
-                </p>
-
-                <p>
-                    Enter a message to translate it into punched holes,
-                    or manipulate the individual punches to discover
-                    the characters they represent.
-                </p>
+                <div class="encoding-intro">
+                    <p>
+                        Each column of a punch card holds one character.
+                        Enter a message or change the punches to see
+                        how it works.
+                    </p>
+                </div>
 
             </div>
             <!-- message input -->
             <div class="encoding-input">
                 <div class="encoding-input-label">
                     <label for="encoding-message">
-                        Message to encode
+                        Your message
                     </label>
                     <span id="encoding-count">12 / 80</span>
                 </div>
@@ -270,9 +267,8 @@
                     aria-describedby="encoding-help encoding-error">
 
                 <p id="encoding-help">
-                    Letters A–Z, numbers 0–9 and spaces.
-                    Maximum 80 characters.
-                    Editing the message replaces the current punches.
+                    A–Z, 0–9 and spaces.
+                    Editing the message resets the punches.
                 </p>
                 <p id="encoding-error"
                 aria-live="polite"></p>
@@ -289,7 +285,7 @@
                     </svg>
                 </div>
                 <figcaption class="encoding-caption">
-                    <span>Select a column to inspect its encoding.</span>
+                    <span>Select a column.</span>
                     <span>80 columns / 12 rows</span>
                 </figcaption>
             </figure>
@@ -308,12 +304,8 @@
                 <!-- Manual punches -->
                 <div class="manual-punches">
                     <span class="encoding-label">
-                        Manual decoding
+                        Modify the punches
                     </span>
-                    <p>
-                        Toggle individual rows to modify
-                        the selected character.
-                    </p>
                     <div id="encoding-rows"></div>
                     <p id="encoding-binary"></p>
                 </div>
@@ -330,12 +322,15 @@
             </div>
             <!-- Actions -->
             <div class="encoding-actions">
+
                 <button id="encoding-clear" type="button">
                     Clear card
                 </button>
+
                 <button id="encoding-download" type="button">
-                    Download punch card ↓
+                    Export card ↓
                 </button>
+
             </div>
 
             <p class="encoding-reference">
