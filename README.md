@@ -49,3 +49,17 @@ Historical references and image credits are available within the exhibition.
 **v1.0.0 — Initial interactive exhibition**
 
 An independent computer science project combining historical research, graphic design and frontend development.
+
+**v1.1.0 — Encoding Lab**
+
+An interactive laboratory exploring the computational
+principles behind IBM punched cards.
+
+- Historical alphanumeric character encoding
+- Real-time generation of 80-column punched cards
+- Manual punching and reverse decoding
+- Interactive column inspection
+- Input validation and unsupported pattern detection
+- SVG export
+- Responsive layout and typography refinements
+- Improved historical image loading
