@@ -16,6 +16,7 @@
 
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
+    <script type="module" src="encoder.js"></script>
 </head>
 
 <body>
@@ -24,11 +25,12 @@
         <nav class="nav">
 
             <a class="wordmark" href="#home">
-                TLC. <span>v1.0.0</span>
+                TLC. <span>v1.1.0</span>
             </a>
 
             <div class="nav-links">
                 <a href="#contents">Index</a>
+                <a href="#encoding">Encode</a>
                 <a href="#about">About</a>
                 <a href="#sources">Sources</a>
             </div>
@@ -224,6 +226,8 @@
                 </div>
             </section>
         </section>
+
+        <!--Content-->
         <section class="contents" id="contents">
             <div class="section-label">
                 <span>Contents / 001—005</span>
@@ -234,7 +238,117 @@
             </h2>
             <div id="chapter-index"></div>
         </section>
+        
+        <section class="encoding-room" id="encoding">
+            <div class="encoding-header">
 
+                <h2 class="section-heading">
+                    <span class="initial">E</span>ncoding Lab.
+                </h2>
+
+                <div class="encoding-intro">
+                    <p>
+                        Each column of a punch card holds one character.
+                        Enter a message or change the punches to see
+                        how it works.
+                    </p>
+                </div>
+
+            </div>
+            <!-- message input -->
+            <div class="encoding-input">
+                <div class="encoding-input-label">
+                    <label for="encoding-message">
+                        Your message
+                    </label>
+                    <span id="encoding-count">12 / 80</span>
+                </div>
+                <input
+                    id="encoding-message"
+                    type="text"
+                    value="ADA LOVELACE"
+                    autocomplete="off"
+                    spellcheck="false"
+                    autocapitalize="characters"
+                    aria-describedby="encoding-help encoding-error">
+
+                <p id="encoding-help">
+                    A–Z, 0–9 and spaces.
+                    Editing the message resets the punches.
+                </p>
+                <p id="encoding-error"
+                aria-live="polite"></p>
+            </div>
+            <!-- card -->
+            <figure class="encoding-figure">
+                <div class="encoding-card-scroll">
+                    <svg
+                        id="encoding-card"
+                        viewBox="0 0 900 397"
+                        xmlns="http://www.w3.org/2000/svg"
+                        role="img"
+                        aria-label="An interactive 80-column encoded punch card">
+                    </svg>
+                </div>
+                <figcaption class="encoding-caption">
+                    <span>Select a column.</span>
+                    <span>80 columns / 12 rows</span>
+                </figcaption>
+            </figure>
+            <!-- column inspector -->
+            <div class="encoding-inspector">
+                <div class="inspector-information">
+                    <label for="encoding-column">
+                        Inspect column
+                    </label>
+                    <select id="encoding-column"></select>
+                    <div class="decoded-character"
+                        id="encoding-character">
+                    </div>
+                    <p id="encoding-pattern"></p>
+                </div>
+                <!-- Manual punches -->
+                <div class="manual-punches">
+                    <span class="encoding-label">
+                        Modify the punches
+                    </span>
+                    <div id="encoding-rows"></div>
+                    <p id="encoding-binary"></p>
+                </div>
+            </div>
+            <!-- Decoded result -->
+
+            <div class="encoding-result">
+                <span class="encoding-label">
+                    Decoded message
+                </span>
+                <output id="encoding-output"></output>
+                <p id="encoding-status"
+                aria-live="polite"></p>
+            </div>
+            <!-- Actions -->
+            <div class="encoding-actions">
+
+                <button id="encoding-clear" type="button">
+                    Clear card
+                </button>
+
+                <button id="encoding-download" type="button">
+                    Export card ↓
+                </button>
+
+            </div>
+
+            <p class="encoding-reference">
+                Based on the alphanumeric subset of historical
+                IBM punched-card encoding.
+                <a href="https://homepage.cs.uiowa.edu/~dwjones/cards/codes.html"
+                target="_blank"
+                rel="noopener noreferrer">
+                    Encoding reference ↗
+                </a>
+            </p>
+        </section>
 
         <section class="about" id="about">
             <h2 class="section-heading">
