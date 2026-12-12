@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Lovelace Card</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Pinyon+Script&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="nav">
+
+            <a class="wordmark" href="#home">
+                TLC. <span>v1.0.0</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#contents">Index</a>
+                <a href="#about">About</a>
+                <a href="#sources">Sources</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main id="home">
+
+        <section class="opening">
+
+            <div class="edition">
+                <span>Women in Computing</span>
+                <span>1843 — 1960s</span>
+            </div>
+
+            <div class="opening-grid">
+
+                <h1>
+                    <span class="first-line">The</span>
+
+                    <span class="second-line">
+                        <span class="initial">L</span>ovelace
+                    </span>
+
+                    <span class="third-line">Card</span>
+                </h1>
+
+                <div class="introduction">
+
+                    <p>
+                        Before code appeared on screens and was
+                        processed through compilers, it was punched
+                        into paper and fed into machines.
+                    </p>
+
+                    <p>
+                        The Lovelace Card is a gateway to early
+                        programming artifacts, showcasing the
+                        contributions of women in the field
+                        of computing.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="opening-footer">
+                <a href="#artifact" class="explore-link">
+                    Explore the punch card
+                    <span aria-hidden="true">↓</span>
+                </a>
+
+            </div>
+        </section>
+
+        <section class="exhibition" id="artifact">
+
+            <div class="artifact">
+
+                <div class="artifact-label">
+                    <span>THE KEY</span>
+
+                    <p>
+                        IBM punch card<br>
+                        Introduced in 1928
+                    </p>
+                </div>
+
+                <figure class="artifact-body">
+
+                    <div class="punch-card">
+                        <svg viewBox="0 0 900 397" xmlns="http://www.w3.org/2000/svg">
+                            <path class="card-paper" 
+                                d="M0 0 H862 L900 38 V397 H0 Z"/>
+                            <path class="card-border" 
+                                d="M12 12 H856 L888 44 V385 H12 Z"/>
+                            <text x="30"
+                                y="30"
+                                class="card-heading">
+                                THE LOVELACE CARD
+                            </text>
+                            <text class="card-ref"
+                                x="870"
+                                y="30"
+                                text-anchor="end">
+                                001
+                            </text>
+                            <rect class="card-grid-guide"
+                                x="30"
+                                y="65"
+                                width="840"
+                                height="264"/>
+
+                            <!--js here-->    
+                            <g id="active-region"></g>
+                            <!--highlight group appears before the printed numbers
+                             and holes, its contents are rendered underneath them-->
+                            <g id="column-numbers"></g>
+
+                            <g class="card-numbers" id="card-numbers"></g>
+                            <!--the use element creates another instance of the referenced graphic. The x attribute shifts its position horizontally-->
+
+                            <g class="card-holes" id="card-holes"></g>
+
+                            <line class="card-rule"
+                                x1="30"
+                                y1="353"
+                                x2="870"
+                                y2="353"/>
+                            <text class="card-ref"
+                                x="870"
+                                y="372"
+                                text-anchor="end">
+                                80 X 12
+                            </text>
+                        </svg>
+                        <!--we repeat the same width and height but change the X and Y coordinates-->
+                        <div class="hotspots" id="hotspots">
+
+                        </div>
+                    </div>
+
+                    <figcaption class="artifact-caption">
+                        <p>Select a marked hole!</p>
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+
+            <section class="reader"
+                    id="reader"
+                    aria-labelledby="story-title"
+                    hidden>
+
+                <!-- Chapter metadata -->
+                <div class="reader-top">
+
+                    <span id="story-date"></span>
+
+                    <button id="close-story" type="button">
+                        CLOSE
+                    </button>
+                </div>
+
+                <!-- Editorial headline -->
+                <div class="reader-heading">
+
+                    <h2 id="story-title" tabindex="-1"></h2>
+
+                    <span id="story-number"
+                        class="story-number"
+                        aria-hidden="true">
+                    </span>
+                </div>
+                <!-- Image and article -->
+
+                <div class="story-grid">
+                    <figure class="story-figure">
+                        <img id="story-image" alt="">
+                        <figcaption>
+                            <span id="story-caption"></span>
+                            <a id="image-credit"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                                Image record ↗
+                            </a>
+                        </figcaption>
+                    </figure>
+
+                    <div class="story-copy">
+                        <div id="story-body"></div>
+                        <div class="story-source">
+                            <span>Historical source</span>
+                            <a id="story-source-link"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Chapter navigation -->
+                <div class="reader-navigation">
+                    <button id="previous-story" type="button">
+                        ← Previous chapter
+                    </button>
+                    <span id="chapter-progress"></span>
+                    <button id="next-story" type="button">
+                        Next chapter →
+                    </button>
+                </div>
+            </section>
+        </section>
+        <section class="contents" id="contents">
+            <div class="section-label">
+                <span>Contents / 001—005</span>
+                <span>The archive</span>
+            </div>
+            <h2 class="section-heading">
+                <span class="initial">I</span>ndex.
+            </h2>
+            <div id="chapter-index"></div>
+        </section>
+
+
+        <section class="about" id="about">
+            <h2 class="section-heading">
+                <span class="initial">A</span>bout.
+            </h2>
+            <p>
+                The Lovelace Card is a digital exhibition exploring
+                the relationship between early computing artifacts
+                and the women whose work shaped the development
+                of programming.
+            </p>
+            <p>
+                The interactive punch card is a graphic reconstruction.
+                Its decorative pattern does not represent an encoded
+                historical computer program.
+            </p>
+            <p>
+                Designed, researched and developed by Lana Al-Shaikhli.
+            </p>
+        </section>
+
+        <section class="sources" id="sources">
+            <div class="section-label">
+                <span>References / Image credits</span>
+            </div>
+            <h2 class="section-heading">
+                <span class="initial">S</span>ources.
+            </h2>
+            <ol id="source-list"></ol>
+        </section>
+
+    </main>
+
+
+</body>
+</html>
