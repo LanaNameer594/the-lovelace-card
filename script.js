@@ -406,6 +406,29 @@ function highlightRegion(index) {
     activeRegion.append(region);
 }
 
+/*func for preloading */
+
+let imageRequestId = 0;
+
+function updateStoryImage(chapter) {
+    const requestId = ++imageRequestId;
+    storyImage.hidden = false;
+    storyImage.style.visibility = "hidden";
+    storyImage.alt = chapter.image.alt;
+    storyImage.src = chapter.image.src;
+    storyImage.decode()
+        .then(function () {
+            if (requestId === imageRequestId) {
+                storyImage.style.visibility = "visible";
+            }
+        })
+        .catch(function () {
+            if (requestId === imageRequestId) {
+                storyImage.hidden = true;
+            }
+        });
+}
+
 /* Render the selected article */
 
 function renderStory(index) {
@@ -439,9 +462,7 @@ function renderStory(index) {
         storyBody.append(text);
     });
     // Update the photograph
-    storyImage.alt = chapter.image.alt;
-    storyImage.hidden = false;
-    storyImage.src = chapter.image.src;
+    updateStoryImage(chapter);
     storyCaption.textContent = chapter.image.caption;
     imageCredit.href = chapter.image.creditUrl;
 
@@ -601,6 +622,18 @@ nextButton.addEventListener("click", function () {
     }
 });
 
+/* Preload historical photographs; they tend to lag*/
+
+const preloadedImages = new Map();
+
+function preloadImages() {
+    chapters.forEach(function (chapter) {
+        const image = new Image();
+        image.src = chapter.image.src;
+        preloadedImages.set(chapter.image.src, image);
+    });
+}
+
 /*validation */
 generateCard();
 generateHotspots();
@@ -608,3 +641,5 @@ generateIndex();
 generateSources(); 
 updateHotspots();
 highlightRegion(activeChapter);
+
+preloadImages(); 
