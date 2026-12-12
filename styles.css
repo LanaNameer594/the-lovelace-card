@@ -970,6 +970,7 @@ min-height allows the section to grow naturally if its content needs more space*
 
     .third-line {
         margin-right: 0;
+        margin-top: -.15em; 
     }
 
     .introduction {
