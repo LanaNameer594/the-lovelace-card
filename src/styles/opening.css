@@ -1,0 +1,151 @@
+/* Opening composition */
+
+.opening {
+    padding: 30px var(--margin) 20px;
+    padding-bottom: 40px;
+    min-height: calc(100svh - 85px);
+    display: flex;
+    flex-direction: column;
+}
+
+/*100svh represents the height of the small browser viewport
+85px accounts for your existing navigation bar height
+flex-direction: column allows for distributing the content vertically
+min-height allows the section to grow naturally if its content needs more space*/
+
+.edition {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    color: var(--mint);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .13em;
+}
+
+.edition span:last-child {
+    color: var(--lilac);
+}
+
+.opening-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 2.2fr)
+        minmax(220px, .9fr);
+    align-items: center;
+    gap: clamp(28px, 3vw, 48px);
+    margin-top: clamp(20px, 3.5vw, 45px);
+    margin-bottom: 8px; 
+}
+
+/*guarantee some breathing room between the headline and footer*/
+
+/*footer stylings*/
+
+.opening-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 0;
+    border-top: none;
+}
+
+.opening-footer > span {
+    color: var(--lilac);
+    font-size: 11px;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+.explore-link {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--mint);
+    font-size: 15px;
+    line-height: 1.2;
+    text-decoration: none;
+}
+
+.explore-link span {
+    font-size: 24px;
+    line-height: 1;
+    transition: transform .25s ease;
+}
+
+.explore-link:hover span {
+    transform: translateY(5px);
+}
+
+
+/* Main title */
+
+.opening h1 {
+    font-size: clamp(62px, 10vw, 175px);
+    font-weight: 400;
+    line-height: .90;
+    letter-spacing: -.045em;
+
+    min-width: 0;
+}
+
+.initial {
+    display: inline-block;
+
+    font-family: var(--script);
+    font-size: 1.55em;
+    font-weight: 400;
+
+    letter-spacing: 0;
+    line-height: .65;
+
+    vertical-align: -.06em;
+    margin-right: .08em;
+}
+
+.second-line .initial {
+    margin-right: .04em;
+}
+
+.first-line {
+    display: block;
+}
+
+.second-line {
+    display: block;
+    margin-left: 8%;
+    margin-top: 0.05em;
+}
+
+.third-line {
+    display: block;
+    text-align: right;
+    margin-right: 6%;
+    margin-top: -0.19em;
+}
+
+
+/* Introduction */
+
+.introduction {
+    width: 100%;
+    max-width: 320px;
+    align-self: start;
+    justify-self: start;
+    padding-top: 20px;
+    border-top: 1px solid #D5C6E055;
+}
+
+.introduction p {
+    color: var(--lilac);
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.introduction p + p {
+    margin-top: 16px;
+}
+
+

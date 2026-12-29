@@ -1,0 +1,43 @@
+{
+  "name": "the-lovelace-card",
+  "version": "1.1.0",
+  "description": "An independent creative computing project exploring the history of women in computing through an interactive reconstruction of the IBM 80-column punched card.",
+  "main": "encoder.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "npm run build && playwright test",
+    "test:e2e:ui": "npm run build && playwright test --ui",
+    "test:e2e:report": "playwright show-report",
+    "test:a11y": "npm run build && playwright test accessibility.spec.ts",
+    "test:visual": "npm run build && playwright test visual.spec.ts",
+    "test:ci": "npm run test:coverage && npm run build && playwright test exhibition.spec.ts encoding.spec.ts accessibility.spec.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LanaNameer594/the-lovelace-card.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/LanaNameer594/the-lovelace-card/issues"
+  },
+  "homepage": "https://github.com/LanaNameer594/the-lovelace-card#readme",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "private": true
+}

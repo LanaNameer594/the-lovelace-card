@@ -1,0 +1,393 @@
+/* Tablet */
+
+@media (max-width: 1000px) {
+
+    .opening {
+        min-height: auto;
+    }
+
+    .opening-footer {
+        margin-top: 20px;
+    }
+
+    .opening-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .opening h1 {
+        font-size: clamp(75px, 13vw, 140px);
+    }
+
+    .introduction {
+        justify-self: end;
+        margin-right: 0;
+    }
+
+    .exhibition {
+        margin-top: 75px;
+    }
+
+    .story-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    }
+
+    .story-figure {
+        max-width: 650px;
+    }
+
+    .encoding-intro {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .encoding-inspector {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 650px) {
+
+    .nav {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 16px 0;
+        min-height: 75px;
+    }
+
+    .nav-links {
+        gap: clamp(8px, 2.5vw, 18px);
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .opening {
+        padding-top: 35px;
+    }
+
+    .opening-footer > span {
+        font-size: 9px;
+    }
+
+    .explore-link {
+        font-size: 12px;
+        gap: 10px;
+    }
+
+    .opening-grid {
+        margin-bottom: 25px;
+    }
+
+    .edition {
+        font-size: 9px;
+        letter-spacing: .08em;
+    }
+
+    .opening-grid {
+        margin-top: 35px;
+        gap: 35px;
+    }
+
+    .opening h1 {
+        font-size: clamp(40px, 12.5vw, 80px);
+    }
+
+    .second-line {
+        margin-left: 6%;
+    }
+
+    .third-line {
+        margin-right: .68em;
+        margin-top: -.26em; 
+    }
+
+    .introduction {
+        max-width: 240px;
+        margin-right: 0;
+        padding-top: 15px;
+    }
+
+    .introduction p {
+        font-size: 14px;
+    }
+
+    .exhibition {
+        margin-top: 60px;
+        padding-bottom: 45px;
+    }
+
+    .artifact {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .artifact-label {
+        display: flex;
+        align-items: baseline;
+        gap: 20px;
+    }
+
+    .artifact-label > span {
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    .artifact-label p {
+        font-size: 10px;
+    }
+
+    .punch-card {
+        transform: rotate(-1.5deg);
+    }
+
+    .punch-card::before {
+        inset: 5px -3px -6px 3px;
+    }
+
+    .artifact-caption {
+    margin-top: 22px;
+    padding-top: 12px;
+    }
+
+    .artifact-caption p {
+        max-width: 240px;
+        font-size: 17px;
+        text-align: left;
+    }
+
+    .reader {
+    margin: 40px 0 0;
+    padding: 25px 6% 35px;
+    }
+
+    .reader-heading {
+        gap: 10px;
+        margin: 30px 0;
+    }
+
+    .reader h2 {
+        font-size: clamp(28px, 7vw, 45px);
+    }
+
+    .story-number {
+        font-size: clamp(45px, 12vw, 75px);
+    }
+
+    #story-body p {
+        font-size: 15px;
+    }
+
+    #story-body p:first-child {
+        font-size: 18px;
+    }
+
+    .reader-navigation {
+        gap: 8px;
+        margin-top: 35px;
+    }
+
+    .reader-navigation button {
+        font-size: 11px;
+    }
+
+    .contents {
+        padding-bottom: 65px;
+    }
+
+    .index-button {
+        grid-template-columns: 30px minmax(0, 1fr) 18px;
+        gap: 10px 15px;
+
+        padding: 18px 0;
+    }
+
+    .index-number {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .index-title {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .index-date {
+        grid-column: 2;
+        grid-row: 2;
+
+        font-size: 10px;
+    }
+
+    .index-arrow {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+        .encoding-room {
+        padding-bottom: 65px;
+    }
+
+    #encoding-card {
+        min-width: 720px;
+    }
+
+    .encoding-caption {
+        font-size: 10px;
+        flex-wrap: wrap;
+    }
+
+    #encoding-rows {
+        grid-template-columns:
+            repeat(6, minmax(0, 1fr));
+
+        gap: 8px;
+    }
+
+    .encoding-intro p {
+        font-size: 14px;
+    }
+
+    .encoding-actions button {
+        font-size: 12px;
+    }
+
+}
+
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+    .nav-links a {
+        transition: none;
+    }
+
+    .reader {
+        animation: none;
+    }
+
+    .chapter-hole,
+    .hotspot span {
+        transition: none;
+    }
+}
+
+
+/*to override the relevant dimensions but preserve everything else*/
+
+/* Compact desktop reader */
+
+@media (min-width: 1001px) {
+
+    .reader {
+        margin: 65px auto 0;
+        width: 100%;
+
+        padding:
+            clamp(18px, 3svh, 32px)
+            clamp(24px, 4vw, 60px);
+    }
+
+    .reader-top {
+        padding-bottom: 10px;
+    }
+
+    .reader-heading {
+        align-items: center;
+
+        margin: clamp(18px, 3svh, 34px) 0;
+
+        gap: 20px;
+    }
+
+    .reader h2 {
+        font-size: clamp(
+            30px,
+            min(4.4vw, 7svh),
+            68px
+        );
+    }
+
+    .story-number {
+        font-size: clamp(
+            55px,
+            12svh,
+            125px
+        );
+    }
+
+    .story-grid {
+        grid-template-columns:
+            minmax(0, .95fr)
+            minmax(0, 1.05fr);
+
+        gap: clamp(20px, 3vw, 48px);
+
+        align-items: start;
+    }
+
+    .story-figure img {
+        width: 100%;
+        max-height: 42svh;
+
+        object-fit: contain;
+        object-position: left top;
+    }
+
+    .story-figure figcaption {
+        margin-top: 8px;
+        font-size: 10px;
+    }
+
+    #story-body p {
+        font-size: clamp(14px, 1.1vw, 17px);
+        line-height: 1.55;
+    }
+
+    #story-body p:first-child {
+        font-size: clamp(16px, 1.3vw, 20px);
+        line-height: 1.5;
+    }
+
+    #story-body p + p {
+        margin-top: .8em;
+    }
+
+    .story-source {
+        margin-top: 18px;
+        padding-top: 10px;
+    }
+
+    .reader-navigation {
+        margin-top: 20px;
+        padding-top: 12px;
+    }
+
+}
+
+@media (min-width: 1001px) and (min-height: 500px) {
+
+    .artifact-body {
+        width: 100%;
+
+        max-width: calc(
+            (100svh - 175px) * 2.267
+        );
+
+        justify-self: center;
+    }
+
+}
+
+

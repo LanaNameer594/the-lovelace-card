@@ -1,0 +1,37 @@
+/*Initial script seperation from remaining sans word*/
+
+/* Reader title typography */
+
+.reader h2 {
+    line-height: 1.05;
+}
+
+/* Decorative script initial */
+
+.story-initial {
+    display: inline-block;
+    font-family: var(--script);
+    font-size: 1.55em;
+    font-weight: 400;
+    line-height: .65;
+    letter-spacing: 0;
+    vertical-align: -.06em;
+    margin-right: .06em;
+}
+
+/* Card 2 — The invisible workforce */
+
+.reader[data-chapter="2"] .story-initial {
+    margin-right: .14em;
+}
+
+.reader[data-chapter="2"] h2 {
+    line-height: .88;
+}
+
+/* Card 3 — The women of ENIAC */
+
+.reader[data-chapter="3"] .story-initial {
+    margin-right: .14em;
+}
+

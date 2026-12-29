@@ -1,0 +1,234 @@
+.reader {
+    position: relative; 
+    background-color: var(--lilac);
+    background-image: var(--paper-texture);
+    background-blend-mode: multiply;
+    background-size: 160px 160px;
+    background-repeat: repeat;
+    color: var(--ink); 
+    margin: 65px auto 0;
+    width: 100%;
+    padding: 35px 6% 60px; 
+    animation: unfold .4s ease-out;
+}
+
+
+@keyframes unfold {
+
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reader-top {
+    display: flex; 
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px; 
+    padding-bottom: 15px;
+    border-bottom: 1px solid #47444855;
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+#close-story {
+    background: transparent;
+    border: none;
+    
+    font-family: var(--sans);
+    font-size: 13px; 
+    color: var(--ink); 
+    cursor: pointer; 
+}
+
+#close-story:hover {
+    text-decoration: underline;
+}
+
+.reader-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 20px;
+    margin: 45px 0;
+}
+
+.reader h2 {
+    font-size: clamp(36px, 5.5vw, 85px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -.045em;
+    margin: 0;
+}
+
+
+.story-number {
+    font-size: clamp(75px, 13vw, 220px);
+    font-weight: 400;
+    line-height: .8;
+    letter-spacing: -.09em;
+    color: var(--ink);
+    opacity: .16;
+}
+
+.story-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(25px, 4vw, 65px);
+}
+
+.story-copy {
+    min-width: 0;
+}
+
+#story-body p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+#story-body p + p {
+    margin-top: 1.2em;
+}
+
+#story-body p:first-child {
+    font-size: 20px;
+    line-height: 1.55;
+}
+
+.reader button:focus-visible {
+    outline: 2px solid var(--ink); 
+    outline-offset: 4px;
+}
+
+/*The button itself remains transparent, only the small archival number beside the hole is visible*/
+
+.story-figure {
+    margin: 0;
+    min-width: 0;
+}
+
+.story-figure img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    filter: grayscale(100%) contrast(1.05);
+}
+
+.story-figure figcaption {
+    margin-top: 12px;
+
+    font-size: 11px;
+    line-height: 1.6;
+
+    color: var(--charcoal);
+}
+
+.story-figure figcaption a {
+    display: block;
+    width: fit-content;
+
+    margin-top: 6px;
+    color: var(--ink);
+}
+
+.story-source {
+    margin-top: 35px;
+    padding-top: 16px;
+
+    border-top: 1px solid #47444855;
+}
+
+.story-source span {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .13em;
+}
+
+.story-source a {
+    color: var(--ink);
+    font-size: 12px;
+
+    text-underline-offset: 4px;
+}
+
+
+/* Chapter navigation */
+
+.reader-navigation {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-top: 50px;
+    padding-top: 20px;
+
+    border-top: 1px solid #47444855;
+}
+
+.reader-navigation button {
+    background: transparent;
+    border: none;
+    padding: 0;
+
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--ink);
+
+    cursor: pointer;
+}
+
+.reader-navigation button:hover:not(:disabled) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.reader-navigation button:disabled {
+    opacity: .3;
+    cursor: default;
+}
+
+#chapter-progress {
+    font-size: 11px;
+    letter-spacing: .1em;
+    white-space: nowrap;
+}
+
+.chapter-hole {
+    transition:
+        fill .25s ease,
+        stroke .25s ease;
+}
+
+.chapter-hole.is-active {
+    fill: var(--mint);
+    stroke: var(--ink);
+    stroke-width: 2;
+}
+
+.region-highlight {
+    fill: var(--mint);
+    opacity: .32;
+    pointer-events: none;
+}
+
+

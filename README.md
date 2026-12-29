@@ -23,6 +23,19 @@ Named after Ada Lovelace, the project explores the relationship between early co
 - Vanilla JavaScript
 - SVG
 - DOM API
+- Vitest
+
+## Automated Testing
+
+The project's computational core is tested using Vitest.
+
+The test suite verifies character mappings, message
+validation, card dimensions, encoding and decoding,
+unsupported punch patterns, and edge cases.
+
+- npm test — Run unit tests
+- npm run test:watch — Run tests in watch mode
+- npm run test:coverage — Generate a coverage report
 
 ## Design
 

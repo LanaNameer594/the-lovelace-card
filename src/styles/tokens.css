@@ -1,0 +1,13 @@
+
+:root {
+    --paper: #F5E6E8;
+    --lilac: #D5C6E0;
+    --mint: #93E1D8;
+    --charcoal: #474448;
+    --ink: #2D232E;
+    --sans: 'IBM Plex Sans', sans-serif;
+    --script: 'Pinyon Script', cursive;
+    --margin: clamp(24px, 5.5vw, 95px);
+    --paper-texture: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.18' filter='url(%23grain)'/%3E%3C/svg%3E");
+}
+
