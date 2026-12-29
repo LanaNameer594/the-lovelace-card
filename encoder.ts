@@ -1,164 +1,108 @@
-/* Card geometry */
+import {
+    columns,
+    rowLabels,
+    cardWidth,
+    cardHeight,
+    gridX,
+    gridY,
+    columnWidth,
+    rowHeight,
+    holeWidth,
+    holeHeight,
+    holeOffsetX,
+    holeOffsetY
+} from "./src/core/geometry.ts";
 
-const columns = 80;
+import { createSVG } from "./src/utils/svg.ts";
+import { requireElement } from "./src/utils/dom.ts";
+import {
+    validateMessage,
+    encodeMessage,
+    decodeColumn,
+    decodeCard
+} from "./src/core/encoding.ts";
+import type { CardState } from "./src/core/encoding.ts";
 
-const rowLabels = [
-    "12", "11", "0", "1", "2", "3",
-    "4", "5", "6", "7", "8", "9"
-];
+/* DOM references */
 
+const messageInput = requireElement(
+    "#encoding-message", HTMLInputElement
+);
 
-/* Character encoding table */
+const characterCount = requireElement(
+    "#encoding-count", HTMLSpanElement
+);
 
-const characterMap = new Map();
+const inputError = requireElement(
+    "#encoding-error", HTMLParagraphElement
+);
 
-characterMap.set(" ", []);
+const cardSVG = requireElement(
+    "#encoding-card", SVGSVGElement
+);
 
+const columnSelect = requireElement(
+    "#encoding-column", HTMLSelectElement
+);
 
-// Numerical characters
+const characterDisplay = requireElement(
+    "#encoding-character", HTMLDivElement
+);
 
-for (let number = 0; number <= 9; number++) {
-    characterMap.set(
-        String(number),
-        [String(number)]
-    );
-}
+const patternDisplay = requireElement(
+    "#encoding-pattern", HTMLParagraphElement
+);
 
-const alphabetGroups = [
-    {
-        letters: "ABCDEFGHI",
-        zone: "12",
-        start: 1
-    },
-    {
-        letters: "JKLMNOPQR",
-        zone: "11",
-        start: 1
-    },
-    {
-        letters: "STUVWXYZ",
-        zone: "0",
-        start: 2
-    }
-];
+const rowContainer = requireElement(
+    "#encoding-rows", HTMLDivElement
+);
 
+const binaryDisplay = requireElement(
+    "#encoding-binary", HTMLParagraphElement
+);
 
-alphabetGroups.forEach(function (group) {
-    [...group.letters].forEach(function (letter, index) {
-        characterMap.set(letter, [
-            group.zone,
-            String(group.start + index)
-        ]);
-    });
-});
+const decodedOutput = requireElement(
+    "#encoding-output", HTMLOutputElement
+);
 
-/* Reverse character lookup table */
+const statusDisplay = requireElement(
+    "#encoding-status", HTMLParagraphElement
+);
 
-const reverseMap = new Map();
-characterMap.forEach(function (punches, character) {
-    const key = punches.join("-");
-    reverseMap.set(key, character);
-});
+const clearButton = requireElement(
+    "#encoding-clear", HTMLButtonElement
+);
 
-/* Convert a message into a card */
-
-function encodeMessage(message) {
-    return Array.from(
-        { length: columns },
-        function (_, column) {
-            const character = message[column] ?? " ";
-            const punches = characterMap.get(character);
-
-            return rowLabels.map(function (row) {
-                return punches.includes(row);
-
-            });
-        }
-    );
-}
-
-/* Convert a column back into a character */
-
-function decodeColumn(columnState) {
-    const punchedRows = rowLabels.filter(
-        function (row, index) {
-            return columnState[index];
-        }
-    );
-    const key = punchedRows.join("-");
-    return reverseMap.get(key) ?? null;
-}
-
-/* references */
-
-const messageInput =
-    document.querySelector("#encoding-message");
-const characterCount =
-    document.querySelector("#encoding-count");
-const inputError =
-    document.querySelector("#encoding-error");
-const cardSVG =
-    document.querySelector("#encoding-card");
-const columnSelect =
-    document.querySelector("#encoding-column");
-const characterDisplay =
-    document.querySelector("#encoding-character");
-const patternDisplay =
-    document.querySelector("#encoding-pattern");
-const rowContainer =
-    document.querySelector("#encoding-rows");
-const binaryDisplay =
-    document.querySelector("#encoding-binary");
-const decodedOutput =
-    document.querySelector("#encoding-output");
-const statusDisplay =
-    document.querySelector("#encoding-status");
-const clearButton =
-    document.querySelector("#encoding-clear");
-const downloadButton =
-    document.querySelector("#encoding-download");
+const downloadButton = requireElement(
+    "#encoding-download", HTMLButtonElement
+);
+const inspectorStatus = requireElement(
+    "#encoding-inspector-status",
+    HTMLParagraphElement
+);
 
 /* Application state */
 
-let cardState = encodeMessage("ADA LOVELACE");
-let selectedColumn = 0;
-const columnGraphics = [];
-const rowButtons = [];
-
-/*cardState	Stores all 960 Boolean punch positions
-selectedColumn	Remembers the currently inspected column
-columnGraphics	Stores references to the generated SVG elements
-rowButtons	Stores references to the manual punching controls */
-
-
-/*same programming technique as in script.js */
-const svgNS = "http://www.w3.org/2000/svg";
-
-function createSVG(tag, attributes, content) {
-    const element = document.createElementNS(svgNS, tag);
-    for (const [key, value] of Object.entries(attributes)) {
-        element.setAttribute(key, value);
-    }
-    if (content !== undefined) {
-        element.textContent = content;
-    }
-    return element;
+interface PunchCellGraphics {
+    number: SVGTextElement;
+    hole: SVGRectElement;
 }
 
-/* SVG geometry */
+interface ColumnGraphics {
+    character: SVGTextElement;
+    cells: PunchCellGraphics[];
+}
 
-const gridX = 30;
-const gridY = 65;
-const columnWidth = 10.5;
-const rowHeight = 22;
-const holeWidth = 5.6;
-const holeHeight = 16;
-const holeOffsetX =
-    (columnWidth - holeWidth) / 2;
-const holeOffsetY =
-    (rowHeight - holeHeight) / 2;
+let cardState: CardState =
+    encodeMessage("ADA LOVELACE");
 
-/*straight rather than rotated? better considering that it is an experimental tool */
+let selectedColumn: number = 0;
+
+const columnGraphics: ColumnGraphics[] = [];
+
+const rowButtons: HTMLButtonElement[] = [];
+
+/* every graphical column must contain an SVG character element and an array of graphical punch cells*/
 
 
 /* Selected column indicator */
@@ -267,7 +211,7 @@ function generateEncodingCard() {
             bottomNumber
         );
         // Store each column's graphical elements
-        const cells = [];
+        const cells: PunchCellGraphics[] = [];
         // Generate all 12 possible punch positions
         for (let row = 0; row < rowLabels.length; row++) {
             const y = gridY + row * rowHeight;
@@ -313,23 +257,36 @@ function generateEncodingCard() {
     cardSVG.append(printGroup, hitGroup);
 }
 
-/* Update one column w/o rebuilding the SVG */
+/* additional checks prevent invalid array access*/
 
-function renderColumn(column) {
+function renderColumn(column: number): void {
     const state = cardState[column];
     const graphics = columnGraphics[column];
+
+    if (!state || !graphics) {
+        return;
+    }
+
     state.forEach(function (punched, row) {
         const cell = graphics.cells[row];
+
+        if (!cell) {
+            return;
+        }
+
         cell.hole.setAttribute(
             "visibility",
             punched ? "visible" : "hidden"
         );
+
         cell.number.setAttribute(
             "visibility",
             punched ? "hidden" : "visible"
         );
     });
+
     const character = decodeColumn(state);
+
     graphics.character.textContent =
         character ?? "?";
 }
@@ -348,7 +305,7 @@ function renderCard() {
 function generateColumnSelector() {
     for (let column = 0; column < columns; column++) {
         const option = document.createElement("option");
-        option.value = column;
+        option.value = String(column);
         option.textContent =
             String(column + 1).padStart(2, "0");
         columnSelect.append(option);
@@ -365,7 +322,7 @@ function generateRowButtons() {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "punch-toggle";
-        button.dataset.row = index;
+        button.dataset.row = String(index);
         button.textContent = row;
         button.setAttribute(
             "aria-label",
@@ -381,17 +338,22 @@ function generateRowButtons() {
 }
 
 
-function updateInspector() {
+function updateInspector(announce: boolean = false): void {
     const state = cardState[selectedColumn];
+
+    if (!state) {
+        return;
+    }
+
     const character = decodeColumn(state);
 
     // Synchronize the column selector
-    columnSelect.value = selectedColumn;
+    columnSelect.value = String(selectedColumn);
 
     // Move the highlighted region
     columnHighlight.setAttribute(
         "x",
-        gridX + selectedColumn * columnWidth
+        String(gridX + selectedColumn * columnWidth)
     );
 
     // Display the decoded character
@@ -417,7 +379,7 @@ function updateInspector() {
     rowButtons.forEach(function (button, index) {
         button.setAttribute(
             "aria-pressed",
-            String(state[index])
+            String(state[index] === true)
         );
     });
     // Display a modern binary representation
@@ -426,13 +388,32 @@ function updateInspector() {
         state.map(function (punched) {
             return punched ? "1" : "0";
         }).join("");
+    
+    if (announce) {
+        const spokenCharacter =
+            character === null
+                ? "Unsupported pattern"
+                : character === " "
+                    ? "Space"
+                    : character;
+
+        const spokenPattern =
+            punchedRows.length > 0
+                ? `Punched rows ${punchedRows.join(", ")}.`
+                : "No punches.";
+
+        inspectorStatus.textContent =
+            `Column ${selectedColumn + 1}: ` +
+            `${spokenCharacter}. ${spokenPattern}`;
+    } else {
+        inspectorStatus.textContent = "";
+    }
 }
 
 /*Historical punched-card operators would not necessarily have viewed each column this way
 but this helps demonstrate with boolean values */
 
-/*basically a twin of openChapter() */
-function selectColumn(column) {
+function selectColumn(column: number): void {
     if (
         !Number.isInteger(column) ||
         column < 0 ||
@@ -441,7 +422,7 @@ function selectColumn(column) {
         return;
     }
     selectedColumn = column;
-    updateInspector();
+    updateInspector(true);
 }
 
 /*validate index -> update state -> update interface */
@@ -456,38 +437,39 @@ function handleMessageInput() {
     characterCount.textContent =
         message.length + " / " + columns;
 
-    // Validate the maximum length
-    if (message.length > columns) {
-        inputError.textContent =
-            "A punch card can contain only 80 characters. " +
-            "The previous card has been retained.";
+    // Validate the message
+    const validationError = validateMessage(message);
+
+    if (validationError) {
+        if (validationError === "too-long") {
+            inputError.textContent =
+                "A punch card can contain only 80 characters. " +
+                "The previous card has been retained.";
+        } else {
+            inputError.textContent =
+                "Use letters A–Z, numbers 0–9 and spaces only. " +
+                "The previous card has been retained.";
+        }
+
         messageInput.setAttribute(
             "aria-invalid",
             "true"
         );
+
         return;
     }
-    // Validate supported characters
-    if (/[^A-Za-z0-9 ]/.test(message)) {
-        inputError.textContent =
-            "Use letters A–Z, numbers 0–9 and spaces only. " +
-            "The previous card has been retained.";
-        messageInput.setAttribute(
-            "aria-invalid",
-            "true"
-        );
-        return;
-    }
-    // Clear any previous errors
+
+    // Clear previous errors
     inputError.textContent = "";
+
     messageInput.setAttribute(
         "aria-invalid",
         "false"
     );
+
     // Encode the validated message
-    cardState = encodeMessage(
-        message.toUpperCase()
-    );
+    cardState = encodeMessage(message);
+
     // Render the new state
     renderCard();
 }
@@ -495,25 +477,13 @@ function handleMessageInput() {
 /*NOT removing invalid chars, but preserving last valid card */
 
 
-/*A blank column represents a legitimate space character
-An unsupported pattern has no equivalent in our current character set */
+/*now only responsible for displaying decoded result */
 function updateDecodedMessage() {
-    const characters = cardState.map(
-        decodeColumn
-    );
-    const unsupportedColumns = [];
-    characters.forEach(function (character, index) {
-        if (character === null) {
-            unsupportedColumns.push(index + 1);
-        }
-    });
+    const {
+        message,
+        unsupportedColumns
+    } = decodeCard(cardState);
 
-    const message = characters.map(
-        function (character) {
-            return character ?? "�";
-
-        }
-    ).join("").trimEnd();
     decodedOutput.textContent =
         message || "(Blank card)";
 
@@ -531,7 +501,7 @@ function updateDecodedMessage() {
 
 /*manual punching */
 
-function togglePunch(row) {
+function togglePunch(row: number): void {
     if (
         !Number.isInteger(row) ||
         row < 0 ||
@@ -540,15 +510,22 @@ function togglePunch(row) {
         return;
     }
 
+    const state = cardState[selectedColumn];
+    const punched = state?.[row];
+
+    if (!state || punched === undefined) {
+        return;
+    }
+
     // Reverse the Boolean state
-    cardState[selectedColumn][row] =
-        !cardState[selectedColumn][row];
+    state[row] = !punched;
+
     // Update only the affected column
     renderColumn(selectedColumn);
+
     updateInspector();
     updateDecodedMessage();
 }
-
 /*Event Listeners */
 
 
@@ -561,10 +538,17 @@ messageInput.addEventListener(
 
 /* Select a column from the SVG */
 cardSVG.addEventListener("click", function (event) {
-    const target = event.target.closest("[data-column]");
-    if (!target) {
+    if (!(event.target instanceof Element)) {
         return;
     }
+
+    const target =
+        event.target.closest("[data-column]");
+
+    if (!(target instanceof SVGRectElement)) {
+        return;
+    }
+
     selectColumn(
         Number(target.dataset.column)
     );
@@ -578,29 +562,43 @@ columnSelect.addEventListener("change", function () {
 
     // Reveal the selected column on smaller screens
     const viewport = cardSVG.parentElement;
-    const scale = cardSVG.clientWidth / 900;
+
+    if (!viewport) {
+        return;
+    }
+
+    const scale =
+        cardSVG.clientWidth / cardWidth;
+
     const position =
         (gridX + selectedColumn * columnWidth) * scale;
+
     if (
         position < viewport.scrollLeft ||
         position + columnWidth * scale >
             viewport.scrollLeft + viewport.clientWidth
     ) {
-        viewport.scrollLeft =
-            Math.max(
-                0,
-                position - viewport.clientWidth / 2
-            );
+        viewport.scrollLeft = Math.max(
+            0,
+            position - viewport.clientWidth / 2
+        );
     }
 });
 
 /* Manual punch interaction */
 
 rowContainer.addEventListener("click", function (event) {
-    const button = event.target.closest(".punch-toggle");
-    if (!button) {
+    if (!(event.target instanceof Element)) {
         return;
     }
+
+    const button =
+        event.target.closest(".punch-toggle");
+
+    if (!(button instanceof HTMLButtonElement)) {
+        return;
+    }
+
     togglePunch(
         Number(button.dataset.row)
     );
@@ -619,6 +617,10 @@ function downloadCard() {
     // Create an independent copy of the SVG
     const copy = cardSVG.cloneNode(true);
 
+    if (!(copy instanceof SVGSVGElement)) {
+        throw new Error("Failed to clone the punch card.");
+    }
+
     // Remove interactive interface elements
     copy.querySelectorAll("[data-ui]").forEach(
         function (element) {
@@ -627,8 +629,8 @@ function downloadCard() {
     );
 
     // Define standalone image dimensions
-    copy.setAttribute("width", "900");
-    copy.setAttribute("height", "397");
+    copy.setAttribute("width", String(cardWidth));
+    copy.setAttribute("height", String(cardHeight));
     copy.setAttribute(
         "xmlns",
         "http://www.w3.org/2000/svg"
@@ -664,7 +666,13 @@ function downloadCard() {
 clearButton.addEventListener("click", function () {
     messageInput.value = "";
     selectedColumn = 0;
-    cardSVG.parentElement.scrollLeft = 0;
+
+    const viewport = cardSVG.parentElement;
+
+    if (viewport) {
+        viewport.scrollLeft = 0;
+    }
+
     handleMessageInput();
 });
 

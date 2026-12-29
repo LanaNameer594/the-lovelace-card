@@ -15,11 +15,14 @@
           rel="stylesheet">
 
     <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
-    <script type="module" src="encoder.js"></script>
+    <script type="module" src="./script.ts"></script>
+    <script type="module" src="./encoder.ts"></script>
 </head>
 
 <body>
+    <a class="skip-link" href="#home">
+        Skip to main content
+    </a>
 
     <header class="header">
         <nav class="nav">
@@ -38,7 +41,7 @@
         </nav>
     </header>
 
-    <main id="home">
+    <main id="home" tabindex="-1">
 
         <section class="opening">
 
@@ -103,7 +106,12 @@
                 <figure class="artifact-body">
 
                     <div class="punch-card">
-                        <svg viewBox="0 0 900 397" xmlns="http://www.w3.org/2000/svg">
+                        <svg
+                        viewBox="0 0 900 397"
+                        xmlns="http://www.w3.org/2000/svg"
+                        role="img"
+                        aria-label="Reconstructed IBM 80-column punch card with 12 rows and five chapter locations"
+                        focusable="false">
                             <path class="card-paper" 
                                 d="M0 0 H862 L900 38 V397 H0 Z"/>
                             <path class="card-border" 
@@ -281,7 +289,11 @@
             </div>
             <!-- card -->
             <figure class="encoding-figure">
-                <div class="encoding-card-scroll">
+                <div
+                class="encoding-card-scroll"
+                tabindex="0"
+                role="region"
+                aria-label="Encoded punch card">
                     <svg
                         id="encoding-card"
                         viewBox="0 0 900 397"
@@ -306,13 +318,26 @@
                         id="encoding-character">
                     </div>
                     <p id="encoding-pattern"></p>
+                    <p
+                        id="encoding-inspector-status"
+                        class="sr-only"
+                        role="status"
+                        aria-atomic="true">
+                    </p>
                 </div>
                 <!-- Manual punches -->
                 <div class="manual-punches">
-                    <span class="encoding-label">
+                    <span
+                        class="encoding-label"
+                        id="manual-punch-label">
                         Modify the punches
                     </span>
-                    <div id="encoding-rows"></div>
+
+                    <div
+                        id="encoding-rows"
+                        role="group"
+                        aria-labelledby="manual-punch-label">
+                    </div>
                     <p id="encoding-binary"></p>
                 </div>
             </div>

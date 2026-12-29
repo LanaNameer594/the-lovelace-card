@@ -1,0 +1,133 @@
+.contents {
+    padding: 40px var(--margin) 100px;
+}
+
+.section-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--mint);
+    font-size: 11px;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+.section-label span:last-child {
+    color: var(--lilac);
+}
+
+.section-heading {
+    font-size: clamp(55px, 8vw, 120px);
+    font-weight: 400;
+    line-height: .95;
+    letter-spacing: -.06em;
+    margin: 40px 0;
+}
+
+
+/* Individual index entries */
+
+.index-button {
+    display: grid;
+
+    grid-template-columns:
+        65px
+        minmax(0, 1fr)
+        minmax(100px, 250px)
+        25px;
+
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding: 25px 0;
+    background: transparent;
+    border: none;
+    border-top: 1px solid #D5C6E055;
+    color: var(--paper);
+    font-family: var(--sans);
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: color .2s ease;
+}
+
+.index-button:last-child {
+    border-bottom: 1px solid #D5C6E055;
+}
+
+.index-number {
+    font-size: 12px;
+    color: var(--mint);
+}
+
+.index-title {
+    font-size: clamp(20px, 3vw, 42px);
+    letter-spacing: -.035em;
+    line-height: 1.2;
+}
+
+.index-date {
+    font-size: 12px;
+    color: var(--lilac);
+}
+
+.index-arrow {
+    font-size: 20px;
+    text-align: right;
+}
+
+.index-button:hover,
+.index-button[aria-expanded="true"] {
+    color: var(--mint);
+}
+
+.index-button:focus-visible {
+    outline: 2px solid var(--mint);
+    outline-offset: 4px;
+}
+
+
+.about,
+.sources {
+    padding: 40px var(--margin) 80px;
+
+    border-top: 1px solid #D5C6E035;
+}
+
+.about p {
+    max-width: 600px;
+
+    font-size: 16px;
+    line-height: 1.8;
+
+    color: var(--lilac);
+}
+
+.about p + p {
+    margin-top: 1em;
+}
+
+#source-list {
+    max-width: 750px;
+    margin: 0;
+    padding-left: 25px;
+}
+
+#source-list li {
+    padding: 15px 0;
+    border-bottom: 1px solid #D5C6E035;
+
+    color: var(--lilac);
+    font-size: 14px;
+}
+
+#source-list a {
+    color: var(--paper);
+    text-underline-offset: 4px;
+}
+
+#source-list a:hover {
+    color: var(--mint);
+}
+

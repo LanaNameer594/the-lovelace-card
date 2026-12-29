@@ -1,0 +1,228 @@
+/* Punch card exhibition */
+
+.exhibition {
+    margin-top: clamp(65px, 8vw, 125px);
+    padding: 0 var(--margin) 65px;
+}
+
+/*Preventing the explore link from scrolling down too far*/
+#artifact {
+    scroll-margin-top: clamp(50px, 12svh, 90px);
+}
+/*Same throughout page*/
+#contents,
+#about,
+#sources {
+    scroll-margin-top: 40px;
+}
+
+#reader {
+    scroll-margin-top: 24px;
+}
+
+
+.artifact {
+    display: grid;
+
+    grid-template-columns:
+        90px
+        minmax(0, 1fr);
+
+    gap: 25px;
+    align-items: start;
+}
+
+.artifact-label {
+    color: var(--lilac);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.artifact-label > span {
+    display: block;
+
+    color: var(--mint);
+    text-transform: uppercase;
+    letter-spacing: .13em;
+
+    margin-bottom: 12px;
+}
+
+.artifact-label p {
+    font-size: 11px;
+    margin: 0;
+}
+
+.artifact-body {
+    min-width: 0;
+    margin: 0;
+}
+
+.punch-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 900 / 397;
+    transform: rotate(-2.8deg);
+    isolation: isolate; 
+}
+
+.punch-card::before {
+    content: '';
+    position: absolute;
+    /*removes the psuedo element from the normal doc layout and allows to position it relative to its nearest positioned ancestors (punch-card)*/
+    inset: 9px -7px -12px 7px;
+    background: var(--lilac);
+    clip-path: polygon(
+        0 0,
+        96% 0, 
+        100% 9%,
+        100% 100%, 
+        0 100%
+    );
+
+    transform: rotate(1.8deg); 
+    z-index: -1; 
+}
+
+.punch-card svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(5px 18px 10px #00000025)
+}
+
+.card-paper {
+    fill: var(--paper);
+}
+
+.card-border {
+    fill: none; 
+    stroke: var(--charcoal);
+    stroke-width: .7;
+    stroke-opacity: .5;
+}
+
+.card-heading {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    fill: var(--charcoal);
+}
+
+.card-ref {
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 1px;
+    fill: var(--charcoal);
+}
+
+.card-grid-guide {
+    fill: none; 
+    stroke: var(--charcoal);
+    stroke-width: .5;
+    stroke-opacity: .4;
+}
+
+.card-numbers {
+    font-family: var(--sans);
+    font-size: 6.5px;
+    text-anchor: middle;
+    fill: var(--charcoal);
+    opacity: .65;
+}
+
+.card-rule {
+    stroke: var(--charcoal);
+    stroke-width: .7;
+    stroke-opacity: .4;
+}
+
+.hole {
+    fill: var(--ink);
+}
+
+
+
+/* Card caption */
+
+.artifact-caption {
+    margin-top: 24px;
+    padding-top: 14px;
+    color: var(--paper);
+}
+
+.artifact-caption p {
+    margin: 0;
+    max-width: 320px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: .01em;
+    text-align: left;
+}
+
+#column-numbers {
+    font-family: var(--sans);
+    font-size: 6px;
+    text-anchor: middle;
+    fill: var(--charcoal);
+    opacity: .75;
+}
+
+.chapter-hole {
+    stroke: var(--mint);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+}
+
+.hotspots {
+    position: absolute; 
+    inset: 0; 
+    z-index: 3;
+    pointer-events: none;
+}
+
+.hotspot {
+    position: absolute; 
+    width: 44px; 
+    height: 44px; 
+    transform: translate(-50%, -50%); 
+    background: transparent;
+    border: none; 
+    padding: 0; 
+    font-family: var(--sans);
+    color: var(--ink); 
+    cursor: pointer; 
+    pointer-events: auto;
+}
+
+.hotspot span {
+    position: absolute;
+    left: calc(50% + 8px);
+    top: calc(50% - 14px);
+    font-size: 10px;
+    font-weight: 500;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 0 2px;
+    transition:
+        color .2s ease,
+        background-color .2s ease;
+}
+
+.hotspot:hover span,
+.hotspot[aria-expanded="true"] span {
+    color: var(--ink);
+    background: var(--mint);
+}
+
+.hotspot:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
